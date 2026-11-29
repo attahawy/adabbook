@@ -276,26 +276,19 @@
     647,
     648,
     649,
-    650
+    650,
+    651,
+    652
   ],
-  "pending": {
+  "pending": null,
+  "lastDelivery": {
     "eventId": "8c1a82f04481214d97c44c7ccbe49147e1517a63bd72b7bcfec444addc29215a",
     "pageIds": [
       651,
       652
     ],
-    "attemptedAt": "2026-11-29T07:05:21.410Z"
-  },
-  "lastDelivery": {
-    "eventId": "837e5f640494e93b4d653165c9feb6d861ec686a21a6139638ac46fc55355dc6",
-    "pageIds": [
-      647,
-      648,
-      649,
-      650
-    ],
-    "attemptedAt": "2026-11-28T05:41:13.512Z",
-    "messageName": "projects/adabbook-rajol/messages/121522346721061609",
-    "acceptedAt": "2026-11-28T05:41:14.570Z"
+    "attemptedAt": "2026-11-29T07:05:21.410Z",
+    "messageName": "projects/adabbook-rajol/messages/-6361106253501228884",
+    "acceptedAt": "2026-11-29T07:05:22.566Z"
   }
 }
