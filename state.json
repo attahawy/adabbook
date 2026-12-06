@@ -280,7 +280,13 @@
     651,
     652
   ],
-  "pending": null,
+  "pending": {
+    "eventId": "3b853059adcdfd0e51d6b612fb829a5c148c7a87dbb6ae9610d4a4bff77473a5",
+    "pageIds": [
+      653
+    ],
+    "attemptedAt": "2026-12-06T15:49:29.513Z"
+  },
   "lastDelivery": {
     "eventId": "8c1a82f04481214d97c44c7ccbe49147e1517a63bd72b7bcfec444addc29215a",
     "pageIds": [
