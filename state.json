@@ -283,7 +283,15 @@
     654,
     655
   ],
-  "pending": null,
+  "pending": {
+    "eventId": "1417ad40684a1cc7d2d9478a47bee8e8c5345b28d314b43290a7eefcc3519af9",
+    "pageIds": [
+      656,
+      657,
+      658
+    ],
+    "attemptedAt": "2026-12-11T22:24:48.390Z"
+  },
   "lastDelivery": {
     "eventId": "3b853059adcdfd0e51d6b612fb829a5c148c7a87dbb6ae9610d4a4bff77473a5",
     "pageIds": [
