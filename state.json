@@ -4,7 +4,8 @@
     "date": "2026-12-16",
     "eventId": "a445e38b84dfe6dcb692418916ad3ffbe94eff1ea72e1c5da0db4db75c7d7b01",
     "pageId": 19,
-    "status": "pending"
+    "status": "sent",
+    "messageName": "projects/adabbook-rajol/messages/-406375518468305289"
   },
   "friday": {
     "date": "2026-12-11",
