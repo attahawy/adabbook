@@ -1,11 +1,10 @@
 {
   "schemaVersion": 1,
   "daily": {
-    "date": "2026-12-15",
-    "eventId": "b9ce7d2002ec9cfbaf61d9c87643faa44574236cfa8e6fc366828829d6c4bd91",
-    "pageId": 269,
-    "status": "sent",
-    "messageName": "projects/adabbook-rajol/messages/-6679233040570796921"
+    "date": "2026-12-16",
+    "eventId": "a445e38b84dfe6dcb692418916ad3ffbe94eff1ea72e1c5da0db4db75c7d7b01",
+    "pageId": 19,
+    "status": "pending"
   },
   "friday": {
     "date": "2026-12-11",
