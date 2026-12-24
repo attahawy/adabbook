@@ -287,7 +287,13 @@
     658,
     659
   ],
-  "pending": null,
+  "pending": {
+    "eventId": "57a202444ceecdca32d641e19acb1896f46188606b0a6a46b9e25a03cd4fca79",
+    "pageIds": [
+      660
+    ],
+    "attemptedAt": "2026-12-24T04:10:20.672Z"
+  },
   "lastDelivery": {
     "eventId": "1417ad40684a1cc7d2d9478a47bee8e8c5345b28d314b43290a7eefcc3519af9",
     "pageIds": [
