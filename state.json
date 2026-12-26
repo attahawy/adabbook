@@ -286,23 +286,19 @@
     657,
     658,
     659,
-    660
+    660,
+    661,
+    662
   ],
-  "pending": {
+  "pending": null,
+  "lastDelivery": {
     "eventId": "1d2f7e564a556dbc44a0aff14323331bc7272c7e121814879811d85b27fe5dbe",
     "pageIds": [
       661,
       662
     ],
-    "attemptedAt": "2026-12-26T01:03:02.283Z"
-  },
-  "lastDelivery": {
-    "eventId": "57a202444ceecdca32d641e19acb1896f46188606b0a6a46b9e25a03cd4fca79",
-    "pageIds": [
-      660
-    ],
-    "attemptedAt": "2026-12-24T04:10:20.672Z",
-    "messageName": "projects/adabbook-rajol/messages/3698788576691745016",
-    "acceptedAt": "2026-12-24T04:10:22.041Z"
+    "attemptedAt": "2026-12-26T01:03:02.283Z",
+    "messageName": "projects/adabbook-rajol/messages/-3020964134200787361",
+    "acceptedAt": "2026-12-26T01:03:03.927Z"
   }
 }
