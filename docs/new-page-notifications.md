@@ -62,7 +62,11 @@ sending runs in the `notify` job after a successful Pages deployment.
    On a new installation without history, the first enabled run records the
    existing page IDs without sending historical pages.
 4. Publish the native app update and test with a consenting physical device.
-   Subsequent deployments containing new page IDs send one grouped message.
+   Subsequent deployments record new IDs silently by default. Only when the
+   owner explicitly requests a reader notification, end the publishing push's
+   head commit message with a dedicated line such as `Notify-Adab: 664,665`
+   listing only the requested new IDs. Previously recorded pages stay silent.
+   Keep the workflow enabled so silent releases update history.
 
 The server checks that the live `book.json` exactly matches the current release
 before it changes history or sends anything. CDN lag is retried. Changes to
@@ -91,7 +95,7 @@ pending history. Then manually run **Publish GitHub Pages** with:
 - `resolve_pending: sent` if the send was accepted: mark those IDs as handled
   without sending them again.
 - `resolve_pending: retry` only if a repeat attempt is intended: clear the intent
-  and send currently available unannounced IDs. An uncertain earlier send may have
+  and retry only the pending IDs. An uncertain earlier send may have
   reached phones, so this choice can produce a repeat notification.
 - `none` for normal runs; it never clears an uncertain delivery.
 

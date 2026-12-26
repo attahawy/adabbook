@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import test from "node:test";
 import {
-  bookDigest, githubStateStore, notifyNewPages, planNotification,
+  bookDigest, githubStateStore, notifyNewPages, planNotification, requestedPages,
   validateState, verifyPublishedBook,
 } from "../scripts/lib/new-page-notifications.mjs";
 
@@ -19,7 +19,7 @@ function runner(initial = null) {
   const saved = [];
   const sent = [];
   const options = {
-    book: book(2, 42, 77),
+    book: book(2, 42, 77), announceIds: [42, 77],
     readState: async () => structuredClone(state),
     saveState: async (next) => {
       state = structuredClone(next);
@@ -193,4 +193,23 @@ test("GitHub history starts on its own branch and updates with the last file SHA
   assert.equal(requests[6].body.sha, "file-v2");
   const saved = JSON.parse(Buffer.from(requests[6].body.content, "base64").toString("utf8"));
   assert.deepEqual(saved.knownPageIds, [2, 42, 77]);
+});
+
+test("default publication stays silent even on later opt-in releases", async () => {
+  const run = runner(history(2));
+  delete run.options.announceIds;
+  assert.equal((await notifyNewPages(run.options)).status, "silent");
+  assert.equal(run.sent.length, 0);
+  assert.equal(run.state().lastDelivery, null);
+  assert.deepEqual(run.state().knownPageIds, [2, 42, 77]);
+  await notifyNewPages({ ...run.options, book: book(2, 42, 77, 80, 81),
+    announceIds: requestedPages("publish\n\nNotify-Adab: 77,81") });
+  assert.deepEqual(run.sent.map(m => m.data.page_ids), ["81"]);
+  assert.deepEqual(run.state().knownPageIds, [2, 42, 77, 80, 81]);
+});
+
+test("no implicit or malformed authorization", () => {
+  for (const s of ["", "publish", "example Notify-Adab: 42", "Notify-Adab: all", "Notify-Adab: 42\nmore"]) {
+    assert.deepEqual(requestedPages(s), []);
+  }
 });

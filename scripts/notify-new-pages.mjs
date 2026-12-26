@@ -4,7 +4,7 @@ import { resolve } from "node:path";
 import { cert, initializeApp, deleteApp } from "firebase-admin/app";
 import { getMessaging } from "firebase-admin/messaging";
 import {
-  githubStateStore, notifyNewPages, planNotification, verifyPublishedBook,
+  githubStateStore, notifyNewPages, planNotification, requestedPages, verifyPublishedBook,
 } from "./lib/new-page-notifications.mjs";
 
 export async function main({ env = process.env, args = process.argv.slice(2) } = {}) {
@@ -15,9 +15,19 @@ export async function main({ env = process.env, args = process.argv.slice(2) } =
   const store = env.GITHUB_TOKEN
     ? githubStateStore({ repository: env.GITHUB_REPOSITORY, token: env.GITHUB_TOKEN })
     : null;
+  let announceIds = [];
+  if (env.GITHUB_EVENT_NAME === "push" && env.GITHUB_EVENT_PATH) {
+    const event = JSON.parse(await readFile(env.GITHUB_EVENT_PATH, "utf8"));
+    if (env.GITHUB_SHA && event.head_commit?.id === env.GITHUB_SHA) {
+      announceIds = requestedPages(event.head_commit.message);
+    }
+  }
   if (args.includes("--dry-run")) {
     const state = store ? await store.readState() : null;
-    const plan = planNotification(book, state);
+    const plan = planNotification(book, state && {
+      ...state, knownPageIds: [...new Set([...state.knownPageIds,
+        ...book.pages.map(p => p.pageid).filter(id => !announceIds.includes(id))])],
+    });
     console.log(JSON.stringify({
       status: plan?.baseline ? "baseline" : plan ? "would_send" : "unchanged",
       pageCount: plan?.pageCount ?? plan?.pageIds.length ?? 0,
@@ -43,6 +53,7 @@ export async function main({ env = process.env, args = process.argv.slice(2) } =
     const result = await notifyNewPages({
       book,
       ...store,
+      announceIds,
       verifyPublished: verifyPublishedBook,
       send: (message) => getMessaging(app).send(message),
       resolvePending: env.RESOLVE_PENDING || "none",

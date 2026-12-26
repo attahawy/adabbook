@@ -25,6 +25,15 @@ export function validateState(state) {
   return state;
 }
 
+// Only a dedicated last line in the publishing commit opts specific IDs in.
+export function requestedPages(message = "") {
+  const line = message.trimEnd().split("\n").at(-1);
+  const match = /^Notify-Adab: ([1-9]\d*(?:,[1-9]\d*)*)$/.exec(line);
+  if (!match) return [];
+  const ids = match[1].split(",").map(Number);
+  return ids.every(Number.isSafeInteger) ? ids : [];
+}
+
 export function planNotification(book, state) {
   validateBook(book);
   if (state === null) return { baseline: true, pageCount: book.pages.length };
@@ -74,7 +83,7 @@ export function planNotification(book, state) {
  * rather than automatically sending the same public broadcast again. */
 export async function notifyNewPages({
   book, readState, saveState, verifyPublished, send,
-  resolvePending = "none", log = () => {},
+  announceIds = [], resolvePending = "none", log = () => {},
 }) {
   validateBook(book);
   if (!["none", "sent", "retry"].includes(resolvePending)) {
@@ -97,6 +106,7 @@ export async function notifyNewPages({
     if (resolvePending === "none") {
       throw new Error(`Delivery ${state.pending.eventId} needs review. See docs/new-page-notifications.md before resolving it.`);
     }
+    if (resolvePending === "retry") announceIds = state.pending.pageIds;
     state = {
       ...state,
       knownPageIds: resolvePending === "sent"
@@ -108,6 +118,15 @@ export async function notifyNewPages({
       pending: null,
     };
     await saveState(state);
+  }
+  // Persist silent pages before any broadcast, including when releases overlap.
+  const known = new Set(state.knownPageIds);
+  const requested = new Set(announceIds);
+  const silent = book.pages.map(p => p.pageid).filter(id => !known.has(id) && !requested.has(id));
+  if (silent.length) {
+    state = { ...state, knownPageIds: [...state.knownPageIds, ...silent] };
+    await saveState(state);
+    if (!requested.size) return { status: "silent", pageCount: silent.length };
   }
   const plan = planNotification(book, state);
   if (!plan) return { status: "unchanged" };
